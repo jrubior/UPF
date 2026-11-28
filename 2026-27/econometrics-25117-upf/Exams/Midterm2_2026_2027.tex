@@ -1,0 +1,307 @@
+% Compile from the course root with pdflatex; the editable master is this .tex file.
+% Production: print double-sided, long-edge binding. Copy count equals enrolled
+% students excluding cancelled exam sittings; do not request extra copies.
+% Format: Garamond 11 pt, single spacing, 2 cm margins, black; section headings bold, no shading.
+\documentclass[a4paper,11pt,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage[type1]{ebgaramond}
+\usepackage{amsmath,amssymb}
+\usepackage[ebgaramond]{newtxmath}
+\usepackage[margin=2cm,includefoot,footskip=8mm]{geometry}
+\usepackage{enumitem,tabularx,fancyhdr,needspace}
+\linespread{1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\normalfont\thepage}
+\ifdefined\pdfextension
+  \pdfextension catalog {/ViewerPreferences << /Duplex /DuplexFlipLongEdge >>}
+\else
+  \pdfcatalog{/ViewerPreferences << /Duplex /DuplexFlipLongEdge >>}
+\fi
+\newcommand{\E}{\operatorname{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Corr}{\operatorname{Corr}}
+\newcommand{\mcoptions}[4]{\par\nobreak\smallskip
+  \begin{tabularx}{\linewidth}{@{}X X@{}}
+  (a) #1 & (b) #2 \\
+  (c) #3 & (d) #4
+  \end{tabularx}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {6pt}{3pt}{\normalfont\bfseries\fontsize{12}{14}\selectfont}}
+\makeatother
+\newsavebox{\ExamOpeningBox}
+\newlength{\ExamOpeningHeight}
+\newcommand{\ExamOpening}{%
+  \begin{minipage}[b]{\textwidth}
+  \normalfont\normalsize
+  \linespread{1}\selectfont
+  \setlength{\parindent}{0pt}
+  \setlength{\parskip}{3pt}
+  \begin{center}
+  {\fontsize{12}{14}\selectfont Econometrics (25117): Midterm 2, 2026--2027}\\
+  Duration: 75 minutes
+  \end{center}
+  Name and surname: \rule{8.4cm}{0.4pt}\hfill UPF ID: U\makebox[4mm]{\_}\makebox[4mm]{\_}\makebox[4mm]{\_}\makebox[4mm]{\_}\makebox[4mm]{\_}\makebox[4mm]{\_}\par
+  Answer all questions. Questions 1--16 have one correct option each.
+  A correct option earns 2.5 points. A wrong or blank answer earns 0.
+  Questions 17--20 are worth 15 points each. Show calculations and briefly
+  explain your reasoning on separate answer paper. The total is 100 points.
+  Divide the total by 10 for the grade out of 10. Use $1.96$ for a
+  two-sided 5\% $t$ test or a 95\% confidence interval where the large-sample
+  normal approximation applies. Exact fractions or sensible rounding are
+  acceptable. All numerical examples are hypothetical.\par
+  \vspace{2pt}\noindent\leaders\hbox{.\kern2pt}\hfill\kern0pt\par\vspace{2pt}
+  \end{minipage}}
+
+\newcommand{\examspace}{\Needspace{6\baselineskip}}
+\begin{document}
+\sbox{\ExamOpeningBox}{\ExamOpening}
+\setlength{\ExamOpeningHeight}{\dimexpr\ht\ExamOpeningBox+\dp\ExamOpeningBox+5pt\relax}
+\newgeometry{left=2cm,right=2cm,top=2cm,bottom=2cm,includehead,includefoot,headheight=\ExamOpeningHeight,headsep=3mm,footskip=8mm}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[C]{\usebox{\ExamOpeningBox}}
+
+\section*{Multiple-choice questions}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,widest=00,itemsep=5pt,topsep=4pt,parsep=0pt]
+\item In the OLS regression of $Y_i$ on an intercept, $X_i$, and $W_i$,
+the three columns of the design matrix are linearly independent. Which
+statement holds for the OLS residuals $\widehat U_i$?
+\mcoptions{$\widehat U_i=0$ for every observation.}
+{$\sum_i W_i\widehat U_i=0$.}
+{$\E[U_i\mid X_i,W_i]=0$ follows from fitting the model.}
+{$\sum_i W_i\widehat U_i=\sum_i W_iU_i$.}
+
+\examspace
+\item Each student belongs to exactly one of three programmes. A researcher
+includes an intercept and a dummy for each programme. Why is this a problem?
+\mcoptions{The programme dummies have unequal means.}
+{The regression forces every programme to have the same fitted mean.}
+{Each programme dummy is correlated with the outcome.}
+{The three dummies sum to the intercept column.}
+
+\examspace
+\item A researcher adds one regressor to an OLS regression with an
+intercept, using the same observations. What can happen?
+\mcoptions{Ordinary $R^2$ can rise while adjusted $R^2$ falls.}
+{Ordinary $R^2$ must fall when adjusted $R^2$ falls.}
+{Adjusted $R^2$ always rises when ordinary $R^2$ rises.}
+{Ordinary $R^2$ and adjusted $R^2$ must move in opposite directions.}
+
+\examspace
+\item In a regression with slopes $\beta_X$ and $\beta_W$, how many
+restrictions does $H_0:\beta_X=\beta_W$ impose?
+\mcoptions{Zero.}{Two.}{One.}{Three.}
+
+\examspace
+\item Two estimated coefficients each have variance estimate 1.
+Their estimated covariance is $-0.25$. What is the estimated variance of
+their sum?
+\mcoptions{$1.50$.}{$2.00$.}{$2.50$.}{$0.75$.}
+
+\examspace
+\item Using the same estimated covariance matrix, the $t$ statistic for
+one linear restriction is $-2.5$. What is the $F$ statistic for that
+same restriction?
+\mcoptions{$-2.5$.}{$2.5$.}{$5.0$.}{$6.25$.}
+
+\examspace
+\item A researcher fits $\widehat y=50+3x+8d-2xd$, where $x$ is weekly
+practice hours, $d=1$ denotes access to an online practice platform, and
+$d=0$ otherwise. What are the fitted slopes with respect to $x$ for
+$d=0$ and $d=1$, respectively, and the fitted score gap ($d=1$ minus $d=0$)
+at $x=3$?
+\mcoptions{Slopes $3$ and $3$, gap $8$.}
+{Slopes $3$ and $1$, gap $2$.}
+{Slopes $3$ and $-2$, gap $2$.}
+{Slopes $1$ and $3$, gap $8$.}
+
+\Needspace{4\baselineskip}
+\item In $\widehat{\log Y}=a-0.10x$, what happens to the exponentiated
+fitted value when $x$ increases by one unit?
+\mcoptions{It falls by exactly $0.10$ units of $Y$.}
+{It falls by exactly $10\%$.}
+{It is multiplied by $e^{-0.10}$.}
+{It is multiplied by $e^{0.10}$.}
+
+\newpage
+\item In $\widehat y=a+bx+cx^2$ with $c<0$, what happens to the fitted
+slope with respect to $x$ as $x$ increases?
+\mcoptions{It decreases.}{It increases.}{It stays constant.}
+{It is always zero.}
+
+\examspace
+\item The true model is $Y_i=\beta_0+6X_i+U_i$, with $\E[U_i\mid X_i]=0$.
+The researcher observes $\widetilde X_i=X_i+V_i$, where the mean-zero
+measurement error $V_i$ is uncorrelated with both $X_i$ and $U_i$.
+Observations are i.i.d.\ with finite second moments,
+$\Var(X_i)=9$, and $\Var(V_i)=3$. What is the probability limit of the OLS
+slope from regressing $Y_i$ on $\widetilde X_i$ with an intercept?
+\mcoptions{$6$.}{$8$.}{$0$.}{$4.5$.}
+
+\examspace
+\item A randomized trial credibly identifies the effect of a training
+programme at one centre. A researcher asks whether the result applies
+at other centres with different trainees and instructors. Which concept
+is at issue?
+\mcoptions{Perfect multicollinearity.}{Internal validity.}
+{External validity.}{The precision of the original estimate.}
+
+\examspace
+\item A city sets police staffing in response to current crime, and
+current crime also responds to police staffing. Which threat to
+identification does this feedback illustrate?
+\mcoptions{Classical measurement error.}{Simultaneity.}
+{Perfect multicollinearity.}{Limited external validity.}
+
+\examspace
+\item In 2SLS with an endogenous regressor $X$, an excluded instrument $Z$,
+and an included exogenous control $W$, where should $W$ appear?
+\mcoptions{Only in the second stage.}{Only in the first stage.}
+{In both stages.}{In neither stage.}
+
+\examspace
+\item In an IV regression with an intercept and no controls, the binary
+instrument $Z$ has nonzero first-stage and reduced-form slopes. What happens
+to these slopes and the Wald estimate if $Z$ is recoded as $1-Z$?
+\mcoptions{Both slopes reverse. The Wald ratio stays the same.}{All three reverse sign.}{All three stay the same.}{Only the first-stage slope and Wald ratio reverse.}
+
+\examspace
+\item Suppose $\Cov(Z,U)=0$ in the population. Which statement about
+finite samples is correct?
+\mcoptions{Every sample covariance between $Z$ and $U$ equals zero.}
+{The IV estimate equals the true slope in every sample.}
+{The instrument must be irrelevant.}
+{The sample covariance between $Z$ and $U$ can be nonzero.}
+
+\Needspace{5\baselineskip}
+\item In the first stage for endogenous regressor $X$ with included controls, what does the
+$F$ test of the excluded instruments assess?
+\mcoptions{Whether the instruments are exogenous.}
+{Predictive power for $X$ given the controls.}
+{Whether the structural effect is causal.}
+{Normality of the structural errors.}
+\end{enumerate}
+
+\newpage
+\section*{Long-answer questions}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,widest=00,itemsep=6pt,topsep=4pt,parsep=0pt,start=17]
+\item Multiple OLS from six observations (15 points).
+The table shows weekly tutoring hours $x_{1i}$, weekly independent study
+hours $x_{2i}$, and test score $y_i$ in points. Fit
+$Y_i=\beta_0+\beta_1X_{1i}+\beta_2X_{2i}+U_i$ by OLS.
+\begin{center}
+\begin{tabular}{c|rrrrrr}
+Student $i$ & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline
+$x_{1i}$ & 0 & 0 & 1 & 1 & 2 & 2 \\
+$x_{2i}$ & 0 & 1 & 1 & 2 & 2 & 3 \\
+$y_i$ & 13 & 9 & 13 & 15 & 13 & 21
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt,topsep=2pt]
+\item Construct the design matrix $\mathbf X$ with the intercept column
+and the outcome vector $\mathbf Y$. State their dimensions. (3 points)
+\item Compute $\mathbf X'\mathbf X$ and $\mathbf X'\mathbf Y$. Solve the
+normal equations for $\widehat{\boldsymbol\beta}=(\widehat\beta_0,
+\widehat\beta_1,\widehat\beta_2)'$. (5 points)
+\item The supplied covariance estimate for $\widehat{\boldsymbol\beta}$
+in that order is
+$\widehat V=\begin{pmatrix}17/4&-1/4&-2\\-1/4&25/4&-4\\-2&-4&4\end{pmatrix}$.
+Calculate the three coefficient standard errors. (3 points)
+\item State the joint null that both slopes are zero, its alternative,
+and the number of restrictions. Compute the joint statistic using
+\[
+F=\frac{t_1^2+t_2^2-2\widehat\rho\,t_1t_2}{2(1-\widehat\rho^2)},\qquad
+t_j=\frac{\widehat\beta_j}{SE(\widehat\beta_j)},\qquad
+\widehat\rho=\frac{\widehat{\Cov}(\widehat\beta_1,\widehat\beta_2)}
+{SE(\widehat\beta_1)SE(\widehat\beta_2)}.
+\]
+If a large-sample replication gives the same estimates and covariance
+matrix, what is its 5\% decision using the critical value $3.00$? (4 points)
+\end{enumerate}
+
+\item Omitted variable bias (15 points).
+Use the six observations from Question 17. Compare the short regression
+of $Y$ on $X_1$ with the full regression of $Y$ on $X_1$ and $X_2$. Both
+include an intercept. Write $S_{ab}=\sum_i(a_i-\bar a)(b_i-\bar b)$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt,topsep=2pt]
+\item Calculate the intercept and slope of the short regression. Show
+the centered sums you use. (5 points)
+\item Calculate the slope $\widehat\delta_1$ in the auxiliary regression
+of $X_2$ on an intercept and $X_1$. (3 points)
+\item Compare the short and full estimates of the coefficient on $X_1$.
+Verify that their difference equals $\widehat\beta_2\widehat\delta_1$,
+using the full-model coefficient $\widehat\beta_2$ from Question 17.
+(4 points)
+\item Explain the sign of the difference using the two factors in
+$\widehat\beta_2\widehat\delta_1$. State an assumption about the full-model
+error that would support interpreting the full-model tutoring coefficient
+causally. (3 points)
+\end{enumerate}
+
+\newpage
+\item Instrumental variables and booking access (15 points).
+A randomized advance-booking window $Z$, measured in days, is proposed as
+an instrument for training hours $X$. The outcome $Y$ is an assessment
+score. A large i.i.d.\ sample gives
+\[
+\bar z=1,\quad \bar x=3,\quad \bar y=62,\qquad
+s_{ZZ}=1,\quad s_{ZX}=2,\quad s_{ZY}=8.
+\]
+The sample variance and covariances use the same divisor. Consider
+$Y_i=\beta_0+\beta_1X_i+U_i$. Each regression includes an intercept.
+Assume the IV validity conditions hold for the calculations in (b)--(d).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt,topsep=2pt]
+\item State relevance and instrument exogeneity. Explain why random
+assignment alone does not establish exclusion. (3 points)
+\item Calculate the first-stage slope, the reduced-form slope and the IV
+slope. State their units. (4 points)
+\item Write the fitted first-stage equation. Find the slope and intercept
+of the second-stage regression of $Y$ on $\widehat X$. Explain why its
+slope equals the IV estimate in (b). (4 points)
+\item Assume a strong instrument and an adequate large-sample normal
+approximation. IV software reports an appropriate estimated variance of
+$0.25$ for the IV slope. Manual second-stage OLS reports a standard error
+of $0.20$. Select and calculate the appropriate standard error, explain
+your choice, and construct the 95\% IV confidence interval. (4 points)
+\end{enumerate}
+
+
+\item Nonlinear regression with logarithms (15 points).
+Let $x$ be weekly training hours and $y$ a test score. Consider the fitted
+models below. $L_B$ and $L_C$ are fitted log scores, and
+$\widetilde y_j(x)=e^{L_j(x)}$ for $j=B,C$.
+\[
+\begin{array}{lll}
+A:\ \widehat y_A(x)=40+10\log x,&
+B:\ L_B(x)=3+0.02x,&
+C:\ L_C(x)=2+0.5\log x.
+\end{array}
+\]
+Use natural logarithms. You may use $\log(9/4)\approx0.8109$,
+$e^{0.2}\approx1.2214$, and $\sqrt{9/4}=1.5$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=3pt,topsep=2pt]
+\item Name each functional form and interpret its slope. Use a 1\%
+increase in $x$ for A and C and a one-hour increase for B. (3 points)
+\item For A, find the exact fitted score change from 8 to 18 hours.
+Find the marginal effect at $x=8$ and give its units. (4 points)
+\item For B, find the fitted log-score change and the exact percentage
+change in $\widetilde y_B$ from 8 to 18 hours. Compare the exact
+percentage with the small-change approximation. (4 points)
+\item For C, find the exact percentage change in $\widetilde y_C$ from 8
+to 18 hours. Compare it with the elasticity approximation and explain
+why they differ. (4 points)
+\end{enumerate}
+\end{enumerate}
+\end{document}

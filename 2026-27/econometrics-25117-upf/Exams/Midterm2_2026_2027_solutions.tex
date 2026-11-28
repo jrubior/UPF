@@ -1,0 +1,213 @@
+% Instructor answer key for Midterm 2. Compile from the course root.
+\documentclass[a4paper,11pt,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage[type1]{ebgaramond}
+\usepackage{amsmath,amssymb}
+\usepackage[ebgaramond]{newtxmath}
+\usepackage[margin=2cm,includefoot,footskip=8mm]{geometry}
+\usepackage{enumitem,fancyhdr,needspace}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Econometrics 25117: Midterm 2 answer key}}
+\linespread{1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\normalfont\thepage}
+\ifdefined\pdfextension
+  \pdfextension catalog {/ViewerPreferences << /Duplex /DuplexFlipLongEdge >>}
+\else
+  \pdfcatalog{/ViewerPreferences << /Duplex /DuplexFlipLongEdge >>}
+\fi
+\newcommand{\E}{\operatorname{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\lecture}[2]{\href[page=#2]{../Lecture#1v2.pdf}{Lecture~#1, p.~#2}}
+\newcommand{\seminar}[2]{\href[page=#2]{../seminars/seminar_lecture#1.pdf}{Seminar~#1, p.~#2}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {6pt}{3pt}{\normalfont\bfseries\fontsize{12}{14}\selectfont}}
+\makeatother
+\newcommand{\keyproblem}[2]{\Needspace{5\baselineskip}\par\medskip Question #1. #2 (15 points).\par\nobreak}
+\begin{document}
+\begin{center}
+{\fontsize{12}{14}\selectfont Econometrics (25117): Midterm 2, 2026--2027}\\
+Worked answer key and marking guide\\
+Lectures 5--9 and Seminars 5--9 \hspace{1em} Duration: 75 minutes
+\end{center}
+
+The exam is worth 100 points. Each correct multiple-choice answer is worth
+2.5 points, and each written question is worth 15 points. A wrong or blank
+multiple-choice answer earns zero. Divide the total by 10 for the grade
+out of 10. Give method credit for correct follow-through after an
+arithmetic error. Links refer to PDF page numbers, counting from the title page.
+
+\section*{Multiple-choice questions}
+\begin{center}
+\begin{tabular}{l|cccccccc}
+Question & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+Answer & b & d & a & c & a & d & b & c \\
+\hline
+Question & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 \\
+Answer & a & d & c & b & c & a & d & b \\
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=\arabic*.,leftmargin=*,widest=00,itemsep=2pt,topsep=3pt]
+\item (b). The normal equation for $W_i$ gives
+$\sum_i W_i\widehat U_i=0$. \lecture{5}{16}.
+\item (d). The sum of the three dummies equals one in every row, so the
+columns are linearly dependent. \lecture{5}{27} and \seminar{5}{38}.
+\item (a). Adding a regressor cannot raise the residual sum of squares,
+but the adjustment for an extra coefficient can lower adjusted $R^2$.
+\lecture{5}{21} and \seminar{5}{25}.
+\item (c). This is the single restriction $\beta_X-\beta_W=0$.
+\lecture{6}{28}.
+\item (a). The variance of the sum is $1+1+2(-0.25)=1.50$.
+\lecture{6}{30} connects the same covariance algebra to a difference.
+\item (d). With one restriction, $F=t^2=(-2.5)^2=6.25$.
+\lecture{6}{14}.
+\item (b). The fitted lines are $50+3x$ and $58+x$. At $x=3$ the gap is
+$8-2(3)=2$. \lecture{7}{25} and \seminar{7}{10}.
+\item (c). The fitted log change is $-0.10$, so the ratio of the
+exponentiated values is $e^{-0.10}$. \lecture{7}{18}.
+\item (a). The slope $b+2cx$ decreases in $x$ when $c<0$.
+\lecture{7}{8} and \seminar{7}{3}.
+\item (d). The limiting slope is $6\Var(X)/[\Var(X)+\Var(V)]=6(9/12)=4.5$.
+\lecture{8}{14} and \seminar{8}{5}.
+\item (c). External validity concerns whether the results generalize to
+another setting. \lecture{8}{4}.
+\item (b). The outcome and the regressor affect one another.
+\lecture{8}{21} and \seminar{8}{10}.
+\item (c). The included control enters both stages.
+\lecture{9}{23} and \seminar{9}{9}.
+\item (a). Recoding $Z$ swaps the two groups, reversing both differences in means. Their ratio stays the same. \lecture{9}{7} and \seminar{9}{3}.
+\item (d). Population covariance zero allows nonzero sample covariances.
+\lecture{9}{15} and \seminar{9}{7}.
+\item (b). The test assesses whether the excluded instruments help explain
+$X$ conditional on the controls. \lecture{9}{27}.
+\end{enumerate}
+
+\newpage
+\section*{Long-answer questions}
+\keyproblem{17}{Multiple OLS from six observations}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=4pt,topsep=3pt]
+\item The rows of the design matrix are $(1,x_{1i},x_{2i})$:
+\[
+\mathbf X=\begin{pmatrix}1&0&0\\1&0&1\\1&1&1\\1&1&2\\1&2&2\\1&2&3\end{pmatrix},
+\qquad \mathbf Y=\begin{pmatrix}13\\9\\13\\15\\13\\21\end{pmatrix}.
+\]
+The dimensions are $6\times3$ and $6\times1$. Award 1.5 points per
+correct array and its dimensions.
+\item The cross-products are
+\[
+\mathbf X'\mathbf X=\begin{pmatrix}6&6&9\\6&10&13\\9&13&19\end{pmatrix},
+\qquad
+\mathbf X'\mathbf Y=\begin{pmatrix}84\\96\\141\end{pmatrix}.
+\]
+In the normal equations, subtract row 1 from row 2 to get
+$4\widehat\beta_1+4\widehat\beta_2=12$. Subtract $1.5$ times row 1 from
+row 3 to get $4\widehat\beta_1+5.5\widehat\beta_2=15$. Thus
+$\widehat\beta_2=2$ and $\widehat\beta_1=1$. Row 1 then gives
+$\widehat\beta_0=(84-6-18)/6=10$. Award 1 point per correct cross-product
+array and 3 for solving for the coefficients.
+\item Take the square roots of the diagonal entries, in coefficient order:
+\[
+ (SE_0,SE_1,SE_2)=(\sqrt{17}/2,\;5/2,\;2).
+\]
+Award 1 point per standard error.
+\item $H_0:\beta_1=\beta_2=0$ versus at least one nonzero slope, with two
+restrictions. The slope statistics are $t_1=1/(5/2)=0.4$ and $t_2=2/2=1$.
+The estimated correlation is $-4/[(5/2)(2)]=-0.8$. Hence
+\[
+ F=\frac{0.4^2+1^2-2(-0.8)(0.4)(1)}{2(1-0.8^2)}
+ =\frac{1.80}{0.72}=2.50.
+\]
+The large-sample replication does not reject since $2.50<3.00$. This
+reference comparison applies to the stated replication. Award 1 point each
+for hypotheses and restriction count together, inputs to $F$, the
+statistic, and the decision.
+\end{enumerate}
+\lecture{5}{17}, \lecture{5}{19}, \lecture{6}{10},
+\seminar{5}{16}--\seminar{5}{17}, \seminar{5}{32} and \seminar{6}{5}.
+
+\keyproblem{18}{Omitted variable bias}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=4pt,topsep=3pt]
+\item $\bar x_1=6/6=1$ and $\bar y=84/6=14$. The centered sums are
+$S_{11}=10-6(1)^2=4$ and $S_{1y}=96-6(1)(14)=12$. The short slope is
+$12/4=3$ and the intercept is $14-3(1)=11$. The short line is
+$\widehat y_{\mathrm{short}}=11+3x_1$. Award 1 point for the means,
+2 for the centered sums, 1 for the slope and 1 for the intercept.
+\item $\bar x_2=9/6=1.5$ and $S_{12}=13-6(1)(1.5)=4$. Hence
+$\widehat\delta_1=S_{12}/S_{11}=4/4=1$. Award 2 points for the centered
+cross-product and 1 for the slope.
+\item The full model gives $\widehat\beta_1=1$ and $\widehat\beta_2=2$.
+The short-minus-full difference is $3-1=2$. The product is
+$\widehat\beta_2\widehat\delta_1=2(1)=2$. Award 2 points for the comparison
+and 2 for verifying the product.
+\item Independent study hours are positively associated with tutoring
+hours ($\widehat\delta_1=1>0$). Independent study also has a positive
+fitted coefficient in the full model ($\widehat\beta_2=2>0$). Their
+product raises the short slope. A sufficient conditional mean assumption
+in the stated structural model is $\E[U\mid X_1,X_2]=0$.
+Award 1 point per sign explanation and 1 for a suitable identifying
+assumption.
+\end{enumerate}
+\lecture{5}{5}, \seminar{8}{3} and \seminar{8}{4}.
+
+\newpage
+\keyproblem{19}{Instrumental variables and booking access}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=4pt,topsep=3pt]
+\item Relevance requires $\Cov(Z,X)\ne0$ and exogeneity requires
+$\Cov(Z,U)=0$. Random assignment addresses pre-existing confounding.
+Exclusion also requires that booking access affect scores only through
+training hours. A direct effect on scores would violate exclusion.
+Award 1 point per condition and 1 for distinguishing exclusion from
+random assignment.
+\item The first-stage slope is $s_{ZX}/s_{ZZ}=2$ training hours per booking
+day. The reduced-form slope is $s_{ZY}/s_{ZZ}=8$ score points per booking
+day. The IV slope is $8/2=4$ score points per training hour. Award 1 point
+per slope and 1 for units.
+\item The first-stage intercept is $3-2(1)=1$, so $\widehat X=1+2Z$.
+Then $s_{\widehat X Y}=2s_{ZY}$ and $s_{\widehat X\widehat X}=4s_{ZZ}$.
+Their ratio, $2(8)/[4(1)]=4$, is the second-stage slope and equals
+$s_{ZY}/s_{ZX}$. The intercept is $\bar y-4\bar x=62-4(3)=50$.
+Award 1 point each for the first stage, slope, intercept and ratio explanation.
+\item The reported IV variance gives $SE_{\mathrm{IV}}=\sqrt{0.25}=0.50$.
+The IV procedure needs its own variance estimate to account for the two
+stages. The interval is $4\pm1.96(0.50)=[3.02,4.98]$ score points
+per training hour. Award 1 point each for the standard error, explanation,
+interval formula and endpoints.
+\end{enumerate}
+\lecture{9}{4}, \lecture{9}{7}--\lecture{9}{8},
+\seminar{9}{3}--\seminar{9}{4} and \seminar{9}{10}.
+
+
+\keyproblem{20}{Nonlinear regression with logarithms}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=4pt,topsep=3pt]
+\item A is linear--log. A 1\% increase in training predicts about
+$10/100=0.1$ additional score points. B is log--linear. One more hour
+predicts about $100(0.02)=2\%$ more in $\widetilde y_B$. C is log--log.
+Its elasticity is $0.5$, so a 1\% increase in training predicts about
+$0.5\%$ more in $\widetilde y_C$. Award 1 point per model.
+\item The fitted change is $10\log(18/8)=10\log(9/4)\approx8.109$ points.
+The derivative is $10/x$. At $x=8$ it equals $1.25$ score points per hour.
+Award 2 points for the fitted change and 2 for the marginal effect and units.
+\item $\Delta L_B=0.02(18-8)=0.2$. The fitted index ratio is $e^{0.2}$, so
+the exact percentage increase is $100(e^{0.2}-1)\%\approx22.14\%$.
+The approximation is $100(0.2)\%=20\%$, which is about 2.14 percentage
+points lower. Award 1 point for $\Delta L_B$, 2 for the exact percentage
+and 1 for the comparison.
+\item The ratio is $(18/8)^{0.5}=1.5$, so the exact increase is $50\%$.
+The regressor rises by $125\%$, so the elasticity approximation gives
+$0.5(125\%)=62.5\%$. A 125\% increase is large, and the approximation
+uses a local percentage change. It overstates the exact change by
+12.5 percentage points. Award 2 points for the exact change, 1 for the
+approximation and 1 for the explanation.
+\end{enumerate}
+\lecture{7}{16}--\lecture{7}{19} and
+\seminar{7}{6}--\seminar{7}{9}.
+\end{document}
