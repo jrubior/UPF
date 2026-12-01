@@ -716,8 +716,8 @@ We do so by taking differences between adjacent time periods:
 
 
 
-\begin{frame}{Fixed Effects Regressions}
-The general FE model reads
+\begin{frame}{\textbf{Unit Fixed Effects (State Fixed Effects)}}
+\textbf{One-way fixed effects.} Give every state its own intercept $\alpha_i$, which stays the same over time. For example, $Z_i$ can represent a state characteristic that does not change:
 \begin{equation*}
     Fatalities_{i,t} = \beta_0 + \beta_1 BeerTax_{i,t} + \beta_2 Z_i + u_{i,t}
 \end{equation*}\\[1em]
@@ -727,8 +727,7 @@ For example, in the case of California,
     & &= (\beta_0 + \beta_2 Z_{CA}) + \beta_1 BeerTax_{CA,t}  + u_{CA,t}\\
     & &= \alpha_{CA} + \beta_1 BeerTax_{CA,t}  + u_{CA,t}
 \end{eqnarray*}\\[1em]
-Where $\alpha_{CA}$ is the intercept for California, and $\beta_1$ is the slope.\\[1em]
-The intercept is unique to CA, but the slope is the same in all the states: parallel lines.
+Here $\alpha_{CA}$ is California's intercept. All states share one slope, $\beta_1$, estimated from \textbf{changes over time within each state}.
 \end{frame}
 
 \begin{frame}{Fixed Effects Regressions}
@@ -907,19 +906,20 @@ With five observations per state, the common intercept under Stata's normalizati
 
 
 
-\begin{frame}{Fixed Effects Regressions}
-By analogy, we can also include time FEs (i.e., they are the same across unit but vary in time). What omitted variable could be captured by time FEs in the traffic fatalities vs. beer taxes case?\\[1em]
-
-The population line for, say, 1985 reads
+\begin{frame}{\textbf{Time Fixed Effects (Year Fixed Effects)}}
+\textbf{One-way fixed effects.} Give every year its own intercept $\lambda_t$, shared by all states in that year. For example, $Z_{1985}$ can represent a change that affects all states in 1985:
 \begin{eqnarray*}
     &Fatalities_{i,1985} &= \beta_0 + \beta_1 BeerTax_{i,1985} + \beta_2 Z_{1985} + u_{i,1985}\\
     & &= (\beta_0 + \beta_2 Z_{1985}) + \beta_1 BeerTax_{i,1985}  + u_{i,1985}\\
     & &= \lambda_{1985} + \beta_1 BeerTax_{i,1985}  + u_{i,1985}
 \end{eqnarray*}\\[1em]
-Where $\lambda_{1985}$ is the intercept for 1985, and $\beta_1$ is the slope.\\[1em]
+Here $\lambda_{1985}$ is the intercept for 1985. All years share one slope, $\beta_1$, estimated from \textbf{differences across states in the same year}.
+\medskip
 
-The dummies notation holds, as in the preceding example with unit FEs.
-
+\textbf{Two-way fixed effects} include both a state intercept and a year intercept:
+\[
+Y_{it}=\alpha_i+\lambda_t+\beta_1 X_{it}+u_{it}.
+\]
 \end{frame}
 
 
