@@ -816,29 +816,33 @@ The last two columns average to zero within each state. We use both columns to e
 \end{columns}
 \end{frame}
 
-\begin{frame}{Fixed Effects Example: What Does Pooled OLS Give?}
+\begin{frame}{Fixed Effects Example: OLS on the Raw Data}
 \small
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-Fit one line to the ten original observations from slide 42 using a common intercept.
+\setlength{\jot}{2pt}
+Fit one line with a common intercept to the $n=10$ raw observations from both states on slide 42.
 \medskip
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.49\textwidth}
-\textbf{Use the overall means.} Here $\bar X=4$ and $\bar Y=10$. The raw sums are $\sum_{i,t}X_{it}Y_{it}=410$ and $\sum_{i,t}X_{it}^2=190$.
+The overall means are $\bar X=4$ and $\bar Y=10$.
 \[
 \begin{aligned}
-S_{XY}&=410-10(4)(10)=10,\\
-S_{XX}&=190-10(4)^2=30.
+S_{XY}&={\textstyle\sum}_{i,t}(X_{it}-\bar X)(Y_{it}-\bar Y)\\
+      &={\textstyle\sum}_{i,t}X_{it}Y_{it}-n\bar X\bar Y\\
+      &=410-10(4)(10)=10,\\
+S_{XX}&={\textstyle\sum}_{i,t}(X_{it}-\bar X)^2\\
+      &={\textstyle\sum}_{i,t}X_{it}^2-n\bar X^2\\
+      &=190-10(4)^2=30.
 \end{aligned}
 \]
-\textbf{Fit the pooled line.}
+\textbf{Fit the OLS line.}
 \[
 \begin{aligned}
 \hat\beta_1&=\frac{S_{XY}}{S_{XX}}=\frac{10}{30}=\frac13,\\
 \hat\beta_0&=\bar Y-\hat\beta_1\bar X=10-\tfrac13(4)=\tfrac{26}{3}.
 \end{aligned}
 \]
-The pooled fit is $\hat Y_{it}=\tfrac{26}{3}+\tfrac13 X_{it}$.
 \end{column}
 \begin{column}{0.48\textwidth}
 \centering
@@ -860,13 +864,15 @@ The pooled fit is $\hat Y_{it}=\tfrac{26}{3}+\tfrac13 X_{it}$.
   \node[blue] at (1.7,16.4) {State A};
   \node[red] at (4.0,16.4) {State B};
   \draw[black,thick,dashed] (5.0,16.4) -- (5.65,16.4);
-  \node[anchor=west] at (5.68,16.4) {Pooled OLS};
+  \node[anchor=west] at (5.68,16.4) {OLS on raw data};
 \end{tikzpicture}
+
+The fitted line is $\hat Y_{it}=\tfrac{26}{3}+\tfrac13 X_{it}$.
 \end{column}
 \end{columns}
-\medskip
+\smallskip
 
-State B has both a higher average tax ($5>3$) and a higher average fatality rate ($13>7$). As in slides 37 and 38, the pooled line slopes up and the state lines slope down. We calculate the state slope next.
+State B has both a higher average tax ($5>3$) and a higher average fatality rate ($13>7$). As in slides 37 and 38, the line fitted to the raw data slopes up and the state lines slope down. We calculate the state slope next.
 \end{frame}
 
 \begin{frame}{Fixed Effects Example: Get the Slope and Intercepts}
@@ -920,11 +926,11 @@ The dummies notation holds, as in the preceding example with unit FEs.
 \begin{frame}{Fixed Effects Regressions}
 Including $T$ extra (fixed effect) dummies can be computationally intensive when $T$ is large. As before, we can transform the panel model specification into a simple OLS one by demeaning:
     \begin{equation*}
-        \bar{Y}_t = \lambda_t + \frac{1}{n}\sum_{i=1}^n \beta_1 X_{i,t}  + \frac{1}{n}\sum_{i=1}^n  u_{i,t}
+        \bar{Y}_t = \lambda_t + \beta_1 \bar{X}_t  + \bar{u}_t
     \end{equation*}
 Which yields to
     \begin{equation*}
-        Y_{i,t} - \bar{Y}_t =  \beta_1 (X_{i,t}-\frac{1}{n}\sum_{i=1}^n X_{i,t})  + (u_{i,t}-\frac{1}{n}\sum_{i=1}^n  u_{i,t})
+        Y_{i,t} - \bar{Y}_t =  \beta_1 (X_{i,t}-\bar{X}_t)  + (u_{i,t}-\bar{u}_t)
     \end{equation*}
 which can be estimated by simple OLS, that is
     \begin{equation*}
@@ -933,169 +939,68 @@ which can be estimated by simple OLS, that is
 and $\beta_1$ captures the effect of changes in $X$ within a specific time period, accounting for shared temporal factors that affect both $X$ and $Y$ at the same time.
 \end{frame}
 
-\begin{frame}{Raw Panel Data}
-\begin{figure}
-  \centering
-         \vspace{-1mm}
-         \includegraphics[width=.75\linewidth]{images/beertax_panel0.png}
-\end{figure}
-\end{frame}
-
-\begin{frame}{Accounting for $\alpha_i$}
-\begin{figure}
-  \centering
-         \vspace{-1mm}
-         \includegraphics[width=.75\linewidth]{images/beertax_panel1.png}
-\end{figure}
-\end{frame}
-
-\begin{frame}{Accounting for $\lambda_t$}
-\begin{figure}
-  \centering
-         \vspace{-1mm}
-         \includegraphics[width=.75\linewidth]{images/beertax_panel2.png}
-\end{figure}
-\end{frame}
-
-\begin{frame}{Both unit and time fixed effects}
-\begin{figure}
-  \centering
-         \vspace{-1mm}
-         \includegraphics[width=.75\linewidth]{images/beertax_panel3.png}
-\end{figure}
-\end{frame}
-
-\begin{frame}{Both unit and time fixed effects}
-\begin{figure}
-  \centering
-         \vspace{-1mm}
-         \small
-\textbf{State and year fixed effects}\\[.5em]
-\begin{tabular}{lrr}
-\hline
-Regressor & Coefficient & Clustered SE\\\hline
-Beer tax & $-0.6399799$ & $0.3570783$\\
-1983 & $-0.0799029$ & $0.0350861$\\
-1984 & $-0.0724206$ & $0.0438809$\\
-1985 & $-0.1239763$ & $0.0460559$\\
-1986 & $-0.0378645$ & $0.0570604$\\
-1987 & $-0.0509021$ & $0.0636084$\\
-1988 & $-0.0518038$ & $0.0644023$\\
-Reported intercept & $2.4284700$ & $0.2016885$\\\hline
+\begin{frame}{Time Fixed Effects Example: Subtract Each Year's Mean}
+\small
+Use the same ten observations from slide 42. For each year, average across states A and B. Subtract that year's means from both states' observations.
+\[
+\check X_{it}=X_{it}-\bar X_t,
+\qquad \check Y_{it}=Y_{it}-\bar Y_t.
+\]
+\begin{center}
+\begin{tabular}{crrrrrr}
+\toprule
+Year & \multicolumn{2}{c}{Original values} & \multicolumn{2}{c}{Year means} & \multicolumn{2}{c}{After subtracting means}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+$t$ & A: $(X,Y)$ & B: $(X,Y)$ & $\bar X_t$ & $\bar Y_t$ & A: $(\check X,\check Y)$ & B: $(\check X,\check Y)$\\
+\midrule
+1 & $(1,10)$ & $(3,14)$ & 2 & 12 & $(-1,-2)$ & $(1,2)$\\
+2 & $(2,7)$  & $(4,15)$ & 3 & 11 & $(-1,-4)$ & $(1,4)$\\
+3 & $(3,7)$  & $(5,13)$ & 4 & 10 & $(-1,-3)$ & $(1,3)$\\
+4 & $(4,5)$  & $(6,13)$ & 5 & 9  & $(-1,-4)$ & $(1,4)$\\
+5 & $(5,6)$  & $(7,10)$ & 6 & 8  & $(-1,-2)$ & $(1,2)$\\
+\bottomrule
 \end{tabular}
-\par\medskip
-336 observations, 48 states; within $R^2=0.0803$. Base year: 1982.
-\par\smallskip
-Standard errors are clustered by state; state effects are omitted from the table.
-\end{figure}
+\end{center}
+\textbf{Year 1 by hand.} The means are $\bar X_1=(1+3)/2=2$ and $\bar Y_1=(10+14)/2=12$.
+Subtract $(2,12)$ from each row for year 1:
+\[
+(\check X_{A1},\check Y_{A1})=(1-2,10-12)=(-1,-2),\qquad
+(\check X_{B1},\check Y_{B1})=(3-2,14-12)=(1,2).
+\]
+Each of the two transformed variables averages to zero across states within a year.
 \end{frame}
 
+\begin{frame}{Time Fixed Effects Example: Estimate the Slope and Year Intercepts}
+\small
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\textbf{1. Run OLS on the ten transformed rows.} In year 1, the sum of products is
+$(-1)(-2)+(1)(2)=4$ and the sum of squared tax deviations is $(-1)^2+1^2=2$.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Year & 1 & 2 & 3 & 4 & 5 & Total\\
+\midrule
+$\sum_i\check X_{it}\check Y_{it}$ & 4 & 8 & 6 & 8 & 4 & 30\\
+$\sum_i\check X_{it}^2$ & 2 & 2 & 2 & 2 & 2 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+\hat\beta_1=\frac{\sum_t\sum_i\check X_{it}\check Y_{it}}{\sum_t\sum_i\check X_{it}^2}
+=\frac{30}{10}=\boxed{3}.
+\]
+\textbf{2. Recover the year intercepts from the original means.}
+Use $\hat\lambda_t=\bar Y_t-\hat\beta_1\bar X_t$. For the first two years,
+\[
+\hat\lambda_1=12-3(2)=6,\qquad
+\hat\lambda_2=11-3(3)=2.
+\]
+The remaining intercepts are $\hat\lambda_3=-2$, $\hat\lambda_4=-6$, and $\hat\lambda_5=-10$.
+\medskip
 
-\begin{frame}{The Fixed Effects Simple Regression Assumptions}
-Consider the following regression model
-\begin{equation*}
-    Y_{it} = \alpha_i + \beta_1 X_{i,t} + u_{i,t}
-\end{equation*}
-\begin{enumerate}
-    \item $\mathbb{E}(u_i\mid X_{i1}, X_{i2}, \dots, X_{iT}, \alpha_i, \lambda_t)=0$ 
-    \item $(X_{i1}, X_{i2}, \dots, X_{iT}, u_{i1}, u_{i2}, \dots, u_{iT})$ are i.i.d. draws from their joint distribution
-    \item Large outliers are unlikely: ($X_{it}, u_{i,t}$) have fourth moments.
-    \item There is no perfect multicollinearity (multiple $X$'s)
-\end{enumerate}
-\vspace{1em}
-
-Assumption 1 means that the error term cannot be correlated with any present, past, or future value of $X$ (no omitted lagged effects, no feedback loop!)\\[1em]
-
-Assumption 2 means that variables are independent across units but makes no such restriction within a unit.\\[1em]
-
-Assumption 3 and 4 did not change (see Lecture 7).
+The time fixed-effects slope is positive because state B has both a higher tax and a higher fatality rate in each year. The state fixed-effects slope on slide 44 is $-1$ because it uses changes over time within each state. The two regressions use different comparisons from the same data.
 \end{frame}
-
-\begin{frame}{Serial Correlation}
- \begin{columns}
-\begin{column}{0.35\textwidth}
-\begin{itemize}
-    \item Following up on Assumption 2, when $u_{i,t}$ is correlated over time within a unit, i.e., when $cov(u_{i,t}, u_{i,t+j})\neq 0$ we say that $u_{i,t}$ is \textbf{autocorrelated}, or \textbf{serially correlated}.\\
-    \item If entities are sampled by simple random sampling, then $(u_{i1}, u_{i2}, \dots, u_{iT})$ is independent of $(u_{j1}, u_{j2}, \dots, u_{jT})$...
-\end{itemize}
-\end{column}
-\begin{column}{0.7\textwidth}
-\begin{figure}
-  \centering
-        \includegraphics[scale=.5]{images/serial0.jpg}
-\end{figure}
-\begin{itemize}
-    \item But in many panel data applications, $u_{i,t}$ is serially correlated
-    \item[$\longrightarrow$] Clustering/Moulton's problem (1986)
-\end{itemize}
-\end{column}
-\end{columns}
-\end{frame}
-
-
-
-\begin{frame}{Clustered SEs}
-The usual OLS standard errors will in general be wrong when $u_{it}$ is serially correlated, because they omit covariances between errors at different dates.\\[1em]
-
-In practice, they often understate the true sampling uncertainty: if $u_{it}$ are correlated over time, you don’t have as much information (as much random variation) as you would if $u_{it}$ were uncorrelated!\\[1em]
-
-To see this, consider the panel the panel (time-)demeaned regression estimator
-\begin{equation*}
-    \hat{\beta}_1 = \frac{\sum_{i=1}^n\sum_{t=1}^T (X_{it}-\bar{X}_i)(Y_{it}-\bar{Y}_i)}{\sum_{i=1}^n\sum_{t=1}^T (X_{it}-\bar{X}_i)^2} = \frac{\sum_{i=1}^n\sum_{t=1}^T \tilde{X}_{it} \tilde{Y}_{it}}{\sum_{i=1}^n\sum_{t=1}^T  \tilde{X}_{it}^2} = \beta_1 +  \frac{\frac{1}{nT}\sum_{i=1}^n\sum_{t=1}^T \tilde{X}_{it} \tilde{u}_{it}}{\frac{1}{nT} \sum_{i=1}^n\sum_{t=1}^T  \tilde{X}_{it}^2}
-\end{equation*}\\[1em]
-This completely mirrors the basic OLS estimator equation!!!
-\end{frame}
-
-\begin{frame}{Clustered SEs}
-Rearranging the terms,
-
-    \begin{equation*}
-        \sqrt{nT}(\hat{\beta}_1 - \beta_1)  = \frac{\sqrt{\frac{1}{n}}\sum_{i=1}^n \sqrt{\frac{1}{T}} \sum_{t=1}^T 
- \tilde{X}_{it} \tilde{u}_{it} }{\frac{1}{nT} \sum_{i=1}^n\sum_{t=1}^T  \tilde{X}_{it}^2}  = \frac{\sqrt{\frac{1}{n}}\sum_{i=1}^n \eta_i }{\hat{Q}_{\tilde{X}}}
-    \end{equation*}
-
-Because $\eta_i$ is i.i.d across units (by Assumption 2), of mean 0 (by Assumption 1), with finite variance (by Assumption 3), then (same reasoning as in Lecture 3!)
-
-    \begin{equation*}
-  \sqrt{nT}(\hat{\beta}_1 - \beta_1)  = \frac{\sqrt{\frac{1}{n}}\sum_{i=1}^n \eta_i }{\hat{Q}_{\tilde{X}}} \sim \mathcal{N}\Big(0, \frac{\sigma_\eta^2}{{Q}_{\tilde{X}}^2} \Big) \text{~~~~ as $n$ grows large}
-    \end{equation*}
-
-Now, note that
-
-\begin{equation*}
-    \sigma_\eta^2 = var\Bigg(\sqrt{\frac{1}{T}} \sum_{t=1}^T 
- \tilde{X}_{it} \tilde{u}_{it}\Bigg) = \frac{1}{T} var\Big(\sum_{t=1}^T 
- \tilde{X}_{it} \tilde{u}_{it}\Big) = \frac{1}{T} var\Big[\tilde{X}_{i1} \tilde{u}_{i1}+\dots+ \tilde{X}_{iT} \tilde{u}_{iT}\Big]
-\end{equation*}
-\end{frame}
-
-\begin{frame}{Clustered SEs}
-Remember that $var(X + Y) = var(X) + var(Y) + 2cov(X,Y)$... therefore
-\begin{eqnarray*}
-    &\sigma_\eta^2 = &\frac{1}{T} \Big[var(\tilde{X}_{i1} \tilde{u}_{i1})+\dots+ var(\tilde{X}_{iT} \tilde{u}_{iT}) +\\
-    & &2cov(\tilde{X}_{i1} \tilde{u}_{i1}, \tilde{X}_{i2} \tilde{u}_{i2}) + \dots + 2cov(\tilde{X}_{i,T-1} \tilde{u}_{i,T-1}, \tilde{X}_{iT} \tilde{u}_{iT}) \Big]
-\end{eqnarray*}
-The variance formula for independent observations misses the autocovariances in the final part of this equation. If errors are serially correlated, these terms must be included when estimating sampling uncertainty.\\[1em]
-
-Clustered SEs for panel data allow errors to be correlated over time within each unit. Inference uses independent units and a sufficiently large number of units.\\[1em]
-
-The clustered standard error is
-\begin{equation*}
-    SE(\hat{\beta}_1)=\sqrt{\frac{1}{nT}\frac{s_{\hat{\eta}}^2}{\hat{Q}_{\tilde{X}}^2}}
-\end{equation*}
-
-\end{frame}
-
-\begin{frame}{Final Remarks on Clustered SEs}
-We can cluster SEs by unit of observation (e.g., serial correlation within states), but also across units (e.g., regions above states) if we suspect potential correlation in observations within these higher-level clusters.\\[1em]
-
-However, asymptotic inference (as $n$ grows large) supposes we have a large number of clusters...\\[1em]% since we are at least clustering SEs at the unit-level (e.g., states)
-
-This is not always the case. When there are too few clusters and serial correlation, standard errors might be biased!\\[1em]
-
-In the Traffic Fatalities vs. Beer Tax example, is 48 (states) a number of clusters that is large enough? What should be done when there are too few clusters? This is out of the scope of this (introductory) lecture!
-\end{frame}
-
 
 \begin{frame}[allowframebreaks]{Material}
 \begin{itemize}
