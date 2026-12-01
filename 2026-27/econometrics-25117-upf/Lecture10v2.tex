@@ -758,11 +758,11 @@ where $D_{i}\mid_{i=n} = 1$ if $i=n$ (i.e., state \#$n$).\\[1em] And,
 \begin{frame}{Fixed Effects Regressions}
 Including $n$ extra (fixed effect) dummies can be computationally intensive when $n$ is large. What regression softwares typically do is to (time-)\textit{demean} (\textbf{within transformation}) the specification:
     \begin{equation*}
-        \bar{Y}_i = \alpha_i + \frac{1}{T}\sum_{t=1}^T \beta_1 X_{i,t}  + \frac{1}{T}\sum_{t=1}^T  u_{i,t}
+        \bar{Y}_i = \alpha_i + \beta_1 \bar{X}_i  + \bar{u}_i
     \end{equation*}
 Which yields to
     \begin{equation*}
-        Y_{i,t} - \bar{Y}_i =  \beta_1 (X_{i,t}-\frac{1}{T}\sum_{t=1}^T X_{i,t})  + (u_{i,t}-\frac{1}{T}\sum_{t=1}^T  u_{i,t})
+        Y_{i,t} - \bar{Y}_i =  \beta_1 (X_{i,t}-\bar{X}_i)  + (u_{i,t}-\bar{u}_i)
     \end{equation*}
 which can be estimated by simple OLS, that is
     \begin{equation*}
@@ -771,28 +771,134 @@ which can be estimated by simple OLS, that is
 and $\beta_1$ isolates the impact of changes in $X$ within a unit, ignoring the constant, unit-specific factors influencing both $X$ and $Y$.
 \end{frame}
 
-\begin{frame}{Fixed Effects Regressions}
-\begin{figure}
-  \centering
-         \vspace{-1mm}
-         \small
-\textbf{State fixed effects: traffic fatalities and beer tax}\\[.5em]
-\begin{tabular}{lrr}
-\hline
-Regressor & Coefficient & Clustered SE\\\hline
-Beer tax & $-0.6558736$ & $0.2918556$\\
-Reported intercept & $2.3770750$ & $0.1497966$\\\hline
+\begin{frame}{Fixed Effects Example: Subtract Each State's Mean}
+\small
+Suppose we observe beer taxes ($X$) and traffic fatality rates ($Y$) in two states over five years. The numbers are made up for this example.
+\medskip
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.61\textwidth}
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+State & Year & $X_{it}$ & $Y_{it}$ & $X_{it}-\bar X_i$ & $Y_{it}-\bar Y_i$\\
+\midrule
+A & 1 & 1 & 10 & $-2$ & 3\\
+A & 2 & 2 & 7  & $-1$ & 0\\
+A & 3 & 3 & 7  & 0 & 0\\
+A & 4 & 4 & 5  & 1 & $-2$\\
+A & 5 & 5 & 6  & 2 & $-1$\\
+\textbf{A mean} & & 3 & 7 & 0 & 0\\
+\midrule
+B & 1 & 3 & 14 & $-2$ & 1\\
+B & 2 & 4 & 15 & $-1$ & 2\\
+B & 3 & 5 & 13 & 0 & 0\\
+B & 4 & 6 & 13 & 1 & 0\\
+B & 5 & 7 & 10 & 2 & $-3$\\
+\textbf{B mean} & & 5 & 13 & 0 & 0\\
+\bottomrule
 \end{tabular}
-\par\medskip
-336 observations, 48 states, 7 years per state; within $R^2=0.0407$.
-\par\medskip
-Standard errors are clustered by state to allow serial correlation within a state.
-\par\medskip
-\texttt{xtreg vfrall beertax, fe vce(cluster state)}
-\par\medskip
-The \texttt{fe} option includes state fixed effects. Individual state effects are omitted from this table; the reported intercept depends on their normalization.
-\end{figure}
+\end{column}
+\begin{column}{0.36\textwidth}
+\textbf{1. Compute the two means for each state.}
+For state A, $\bar X_A=15/5=3$ and $\bar Y_A=35/5=7$.
+\medskip
+
+\textbf{2. Subtract the state's own means from every row.}
+For state A in year 1,
+\[
+\begin{aligned}
+\tilde X_{A1}&=1-3=-2,\\
+\tilde Y_{A1}&=10-7=3.
+\end{aligned}
+\]
+The last two columns average to zero within each state. We use both columns to estimate one common slope.
+\end{column}
+\end{columns}
 \end{frame}
+
+\begin{frame}{Fixed Effects Example: What Does Pooled OLS Give?}
+\small
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+Fit one line to the ten original observations from slide 42 using a common intercept.
+\medskip
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\textbf{Use the overall means.} Here $\bar X=4$ and $\bar Y=10$. The raw sums are $\sum_{i,t}X_{it}Y_{it}=410$ and $\sum_{i,t}X_{it}^2=190$.
+\[
+\begin{aligned}
+S_{XY}&=410-10(4)(10)=10,\\
+S_{XX}&=190-10(4)^2=30.
+\end{aligned}
+\]
+\textbf{Fit the pooled line.}
+\[
+\begin{aligned}
+\hat\beta_1&=\frac{S_{XY}}{S_{XX}}=\frac{10}{30}=\frac13,\\
+\hat\beta_0&=\bar Y-\hat\beta_1\bar X=10-\tfrac13(4)=\tfrac{26}{3}.
+\end{aligned}
+\]
+The pooled fit is $\hat Y_{it}=\tfrac{26}{3}+\tfrac13 X_{it}$.
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[x=0.76cm,y=0.34cm,font=\scriptsize]
+  \foreach \y in {5,7,9,11,13,15} {
+    \draw[gray!22] (0.55,\y) -- (7.5,\y);
+    \node[left=2pt] at (0.55,\y) {\y};
+  }
+  \draw[->] (0.55,4.35) -- (7.7,4.35) node[right] {$X$};
+  \draw[->] (0.55,4.35) -- (0.55,16.3) node[above] {$Y$};
+  \foreach \x in {1,...,7} {
+    \draw (\x,4.35) -- ++(0,-0.17) node[below] {\x};
+  }
+  \draw[black,thick,dashed] (0.85,{26/3+0.85/3}) -- (7.2,{26/3+7.2/3});
+  \draw[blue,thick] (1,9) -- (5,5);
+  \draw[red,thick] (3,15) -- (7,11);
+  \foreach \x/\y in {1/10,2/7,3/7,4/5,5/6} {\fill[blue] (\x,\y) circle[radius=1.6pt];}
+  \foreach \x/\y in {3/14,4/15,5/13,6/13,7/10} {\fill[red] (\x,\y) circle[radius=1.6pt];}
+  \node[blue] at (1.7,16.4) {State A};
+  \node[red] at (4.0,16.4) {State B};
+  \draw[black,thick,dashed] (5.0,16.4) -- (5.65,16.4);
+  \node[anchor=west] at (5.68,16.4) {Pooled OLS};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\medskip
+
+State B has both a higher average tax ($5>3$) and a higher average fatality rate ($13>7$). As in slides 37 and 38, the pooled line slopes up and the state lines slope down. We calculate the state slope next.
+\end{frame}
+
+\begin{frame}{Fixed Effects Example: Get the Slope and Intercepts}
+\small
+\textbf{1. Run OLS on the deviations from the state means.}
+Sum these quantities across the five rows for each state.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+State & $\sum_t\tilde X_{it}\tilde Y_{it}$ & $\sum_t\tilde X_{it}^2$\\
+\midrule
+A & $-10$ & 10\\
+B & $-10$ & 10\\
+\textbf{Total} & $-20$ & 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+\hat\beta_1=\frac{\sum_i\sum_t\tilde X_{it}\tilde Y_{it}}{\sum_i\sum_t\tilde X_{it}^2}
+=\frac{-20}{20}=\boxed{-1}.
+\]
+\textbf{2. Recover the intercepts using the original means.}
+Each fitted line passes through its state's means, so
+\[
+\hat\alpha_A=\bar Y_A-\hat\beta_1\bar X_A=7-(-1)(3)=10,
+\qquad
+\hat\alpha_B=13-(-1)(5)=18.
+\]
+The fitted lines are $\hat Y_{At}=10-X_{At}$ and $\hat Y_{Bt}=18-X_{Bt}$.
+With five observations per state, the common intercept under Stata's normalization is $(10+18)/2=14$.
+\end{frame}
+
 
 
 \begin{frame}{Fixed Effects Regressions}
